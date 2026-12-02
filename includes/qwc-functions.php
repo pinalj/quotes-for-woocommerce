@@ -85,7 +85,7 @@ function order_requires_quote( $order ) {
 	if ( $order ) {
 		foreach ( $order->get_items() as $item ) {
 			$quantity      = isset( $item['quantity'] ) ? $item['quantity'] : 1;
-			$product_id    = isset( $item['variation_id'] ) && ( $item['variation_id'] ) > 0 ? $item['variation_id'] : $item['product_id'];
+			$product_id    = isset( $item['variation_id'] ) && $item['variation_id'] > 0 ? $item['variation_id'] : $item['product_id'];
 			$product_quote = product_quote_enabled( $product_id, $quantity );
 			if ( $product_quote ) {
 				$requires = true;
